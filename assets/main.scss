@@ -264,6 +264,10 @@ header.masthead {
 }
 
 .post-body {
+  ul > li + li {
+    margin-top: 0.5em;
+  }
+
   a {
     text-decoration: underline;
   }
