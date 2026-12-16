@@ -2,51 +2,56 @@
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
 
-$teal: #0085A1;
 $primary: #DE6FA1;
-$font-family-base: Open Sans,arial,sans-serif;
-$headings-font-family: Open Sans,arial,sans-serif;
-$breadcrumb-margin-bottom: 0;
-$breadcrumb-bg: $primary;
-$breadcrumb-active-color: #ddd;
 
-@import "vendor/bootstrap/scss/functions";
-@import "vendor/bootstrap/scss/variables";
-@import "vendor/bootstrap/scss/mixins";
-@import "vendor/bootstrap/scss/root";
-@import "vendor/bootstrap/scss/reboot";
-@import "vendor/bootstrap/scss/type";
-@import "vendor/bootstrap/scss/images";
-// @import "vendor/bootstrap/scss/code";
-@import "vendor/bootstrap/scss/grid";
-@import "vendor/bootstrap/scss/tables";
-@import "vendor/bootstrap/scss/forms";
-// @import "vendor/bootstrap/scss/buttons";
-// @import "vendor/bootstrap/scss/transitions";
-// @import "vendor/bootstrap/scss/dropdown";
-// @import "vendor/bootstrap/scss/button-group";
-// @import "vendor/bootstrap/scss/input-group";
-// @import "vendor/bootstrap/scss/custom-forms";
-// @import "vendor/bootstrap/scss/nav";
-// @import "vendor/bootstrap/scss/navbar";
-@import "vendor/bootstrap/scss/card";
-@import "vendor/bootstrap/scss/breadcrumb";
-// @import "vendor/bootstrap/scss/pagination";
-// @import "vendor/bootstrap/scss/badge";
-// @import "vendor/bootstrap/scss/jumbotron";
-// @import "vendor/bootstrap/scss/alert";
-// @import "vendor/bootstrap/scss/progress";
-// @import "vendor/bootstrap/scss/media";
-// @import "vendor/bootstrap/scss/list-group";
-// @import "vendor/bootstrap/scss/close";
-// @import "vendor/bootstrap/scss/toasts";
-// @import "vendor/bootstrap/scss/modal";
-// @import "vendor/bootstrap/scss/tooltip";
-// @import "vendor/bootstrap/scss/popover";
-// @import "vendor/bootstrap/scss/carousel";
-// @import "vendor/bootstrap/scss/spinners";
-@import "vendor/bootstrap/scss/utilities";
-@import "vendor/bootstrap/scss/print";
+// Preserve the site's existing grid, typography and link styles.
+
+@use "vendor/bootstrap/scss/variables" with (
+  $teal: #0085A1,
+  $primary: $primary,
+  $enable-rfs: false,
+  $link-decoration: none,
+  $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px),
+  $grid-gutter-width: 30px,
+  $font-family-base: (Open Sans, arial, sans-serif),
+  $headings-font-family: (Open Sans, arial, sans-serif),
+  $hr-opacity: 1,
+  $breadcrumb-padding-y: 0.75rem,
+  $breadcrumb-padding-x: 1rem,
+  $breadcrumb-margin-bottom: 0,
+  $breadcrumb-bg: $primary,
+  $breadcrumb-active-color: #ddd,
+  $breadcrumb-border-radius: 0.25rem
+);
+@use "vendor/bootstrap/scss/root";
+@use "vendor/bootstrap/scss/reboot";
+@use "vendor/bootstrap/scss/type";
+@use "vendor/bootstrap/scss/images";
+@use "vendor/bootstrap/scss/containers";
+@use "vendor/bootstrap/scss/grid";
+@use "vendor/bootstrap/scss/tables";
+@use "vendor/bootstrap/scss/forms";
+@use "vendor/bootstrap/scss/card";
+@use "vendor/bootstrap/scss/breadcrumb";
+@use "vendor/bootstrap/scss/utilities/api";
+
+@media print {
+  a {
+    text-decoration: underline;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+
+  pre, blockquote, tr, img {
+    break-inside: avoid;
+  }
+
+  h2, .h2, h3, .h3 {
+    break-after: avoid;
+  }
+}
 
 body {
   color: #424242;
@@ -66,26 +71,26 @@ p {
   }
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   font-weight: bold;
   margin-bottom: 20px;
   text-transform: none;
 }
 
-h2 {
+h2, .h2 {
   font-size: 24px;
 }
 
-h3 {
+h3, .h3 {
   font-size: 20px;
 }
 
 a {
-  color: $gray-900;
+  color: variables.$gray-900;
 
   &:focus,
   &:hover {
-      color: $primary;
+      color: variables.$primary;
   }
 }
 
@@ -109,7 +114,7 @@ a {
 hr {
   clear: both;
   border: none;
-  border-bottom: 2px dotted $primary;
+  border-bottom: 2px dotted variables.$primary;
   margin: 45px 0;
   &.hard {
     border-bottom-style: solid;
@@ -117,7 +122,7 @@ hr {
 }
 
 blockquote {
-  border-left: 1px dotted $primary;
+  border-left: 1px dotted variables.$primary;
   margin: 40px 0;
   padding: 5px 30px;
   color: #424242;
@@ -130,7 +135,7 @@ blockquote {
 }
 
 footer {
-  background-color: $primary;
+  background-color: variables.$primary;
   padding: 0.5em 0;
 
   font-size: 2em;
@@ -149,7 +154,7 @@ footer {
 header.masthead {
   margin-bottom: 50px;
   background: no-repeat center center;
-  background-color: $primary;
+  background-color: variables.$primary;
   background-attachment: scroll;
   position: relative;
   background-size: cover;
@@ -176,7 +181,7 @@ header.masthead {
   .site-heading {
     text-align: center;
 
-    h1 {
+    h1, .h1 {
       font-size: 50px;
       margin-top: 0;
     }
@@ -187,18 +192,18 @@ header.masthead {
       line-height: 1.1;
       display: block;
       margin: 10px 0 0;
-      font-family: $headings-font-family;
+      font-family: variables.$headings-font-family;
     }
 
     @media only screen and (min-width: 768px) {
-      h1 {
+      h1, .h1 {
         font-size: 80px;
       }
     }
   }
 
   .post-heading {
-    h1 {
+    h1, .h1 {
       font-size: 35px;
     }
 
@@ -212,22 +217,22 @@ header.masthead {
       font-size: 24px;
       font-weight: 600;
       margin: 10px 0 30px;
-      font-family: $headings-font-family;
+      font-family: variables.$headings-font-family;
     }
 
     .meta {
       font-size: 20px;
       font-weight: 300;
       font-style: italic;
-      font-family: $font-family-base;
+      font-family: variables.$font-family-base;
 
       a {
-        color: $white;
+        color: variables.$white;
       }
     }
 
     @media only screen and (min-width: 768px) {
-      h1 {
+      h1, .h1 {
         font-size: 55px;
       }
 
@@ -253,7 +258,7 @@ header.masthead {
   }
   dt {
     margin-bottom: 1em;
-    h2 {
+    h2, .h2 {
       margin-bottom: 0
     }
     p {
@@ -325,7 +330,7 @@ header.masthead {
 }
 
 nav {
-  background-color: $primary;
+  background-color: variables.$primary;
   color: white;
   a {
     color: white;

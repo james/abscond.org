@@ -1,28 +1,52 @@
+@use "mixins/border-radius";
+@use "mixins/box-shadow";
+@use "mixins/reset-text";
+@use "variables";
+@use "vendor/rfs";
+
 .popover {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: $zindex-popover;
+  // scss-docs-start popover-css-vars
+  --#{variables.$prefix}popover-zindex: #{variables.$zindex-popover};
+  --#{variables.$prefix}popover-max-width: #{variables.$popover-max-width};
+  @include rfs.rfs(variables.$popover-font-size, --#{variables.$prefix}popover-font-size);
+  --#{variables.$prefix}popover-bg: #{variables.$popover-bg};
+  --#{variables.$prefix}popover-border-width: #{variables.$popover-border-width};
+  --#{variables.$prefix}popover-border-color: #{variables.$popover-border-color};
+  --#{variables.$prefix}popover-border-radius: #{variables.$popover-border-radius};
+  --#{variables.$prefix}popover-inner-border-radius: #{variables.$popover-inner-border-radius};
+  --#{variables.$prefix}popover-box-shadow: #{variables.$popover-box-shadow};
+  --#{variables.$prefix}popover-header-padding-x: #{variables.$popover-header-padding-x};
+  --#{variables.$prefix}popover-header-padding-y: #{variables.$popover-header-padding-y};
+  @include rfs.rfs(variables.$popover-header-font-size, --#{variables.$prefix}popover-header-font-size);
+  --#{variables.$prefix}popover-header-color: #{variables.$popover-header-color};
+  --#{variables.$prefix}popover-header-bg: #{variables.$popover-header-bg};
+  --#{variables.$prefix}popover-body-padding-x: #{variables.$popover-body-padding-x};
+  --#{variables.$prefix}popover-body-padding-y: #{variables.$popover-body-padding-y};
+  --#{variables.$prefix}popover-body-color: #{variables.$popover-body-color};
+  --#{variables.$prefix}popover-arrow-width: #{variables.$popover-arrow-width};
+  --#{variables.$prefix}popover-arrow-height: #{variables.$popover-arrow-height};
+  --#{variables.$prefix}popover-arrow-border: var(--#{variables.$prefix}popover-border-color);
+  // scss-docs-end popover-css-vars
+
+  z-index: var(--#{variables.$prefix}popover-zindex);
   display: block;
-  max-width: $popover-max-width;
+  max-width: var(--#{variables.$prefix}popover-max-width);
   // Our parent element can be arbitrary since tooltips are by default inserted as a sibling of their target element.
   // So reset our font and text properties to avoid inheriting weird values.
-  @include reset-text();
-  @include font-size($popover-font-size);
+  @include reset-text.reset-text();
+  @include rfs.font-size(var(--#{variables.$prefix}popover-font-size));
   // Allow breaking very long words so they don't overflow the popover's bounds
   word-wrap: break-word;
-  background-color: $popover-bg;
+  background-color: var(--#{variables.$prefix}popover-bg);
   background-clip: padding-box;
-  border: $popover-border-width solid $popover-border-color;
-  @include border-radius($popover-border-radius);
-  @include box-shadow($popover-box-shadow);
+  border: var(--#{variables.$prefix}popover-border-width) solid var(--#{variables.$prefix}popover-border-color);
+  @include border-radius.border-radius(var(--#{variables.$prefix}popover-border-radius));
+  @include box-shadow.box-shadow(var(--#{variables.$prefix}popover-box-shadow));
 
-  .arrow {
-    position: absolute;
+  .popover-arrow {
     display: block;
-    width: $popover-arrow-width;
-    height: $popover-arrow-height;
-    margin: 0 $popover-border-radius;
+    width: var(--#{variables.$prefix}popover-arrow-width);
+    height: var(--#{variables.$prefix}popover-arrow-height);
 
     &::before,
     &::after {
@@ -31,69 +55,75 @@
       content: "";
       border-color: transparent;
       border-style: solid;
+      border-width: 0;
     }
   }
 }
 
 .bs-popover-top {
-  margin-bottom: $popover-arrow-height;
+  > .popover-arrow {
+    bottom: calc(-1 * (var(--#{variables.$prefix}popover-arrow-height)) - var(--#{variables.$prefix}popover-border-width)); // stylelint-disable-line function-disallowed-list
 
-  > .arrow {
-    bottom: subtract(-$popover-arrow-height, $popover-border-width);
+    &::before,
+    &::after {
+      border-width: var(--#{variables.$prefix}popover-arrow-height) calc(var(--#{variables.$prefix}popover-arrow-width) * .5) 0; // stylelint-disable-line function-disallowed-list
+    }
 
     &::before {
       bottom: 0;
-      border-width: $popover-arrow-height ($popover-arrow-width / 2) 0;
-      border-top-color: $popover-arrow-outer-color;
+      border-top-color: var(--#{variables.$prefix}popover-arrow-border);
     }
 
     &::after {
-      bottom: $popover-border-width;
-      border-width: $popover-arrow-height ($popover-arrow-width / 2) 0;
-      border-top-color: $popover-arrow-color;
+      bottom: var(--#{variables.$prefix}popover-border-width);
+      border-top-color: var(--#{variables.$prefix}popover-bg);
     }
   }
 }
 
-.bs-popover-right {
-  margin-left: $popover-arrow-height;
+/* rtl:begin:ignore */
+.bs-popover-end {
+  > .popover-arrow {
+    left: calc(-1 * (var(--#{variables.$prefix}popover-arrow-height)) - var(--#{variables.$prefix}popover-border-width)); // stylelint-disable-line function-disallowed-list
+    width: var(--#{variables.$prefix}popover-arrow-height);
+    height: var(--#{variables.$prefix}popover-arrow-width);
 
-  > .arrow {
-    left: subtract(-$popover-arrow-height, $popover-border-width);
-    width: $popover-arrow-height;
-    height: $popover-arrow-width;
-    margin: $popover-border-radius 0; // make sure the arrow does not touch the popover's rounded corners
+    &::before,
+    &::after {
+      border-width: calc(var(--#{variables.$prefix}popover-arrow-width) * .5) var(--#{variables.$prefix}popover-arrow-height) calc(var(--#{variables.$prefix}popover-arrow-width) * .5) 0; // stylelint-disable-line function-disallowed-list
+    }
 
     &::before {
       left: 0;
-      border-width: ($popover-arrow-width / 2) $popover-arrow-height ($popover-arrow-width / 2) 0;
-      border-right-color: $popover-arrow-outer-color;
+      border-right-color: var(--#{variables.$prefix}popover-arrow-border);
     }
 
     &::after {
-      left: $popover-border-width;
-      border-width: ($popover-arrow-width / 2) $popover-arrow-height ($popover-arrow-width / 2) 0;
-      border-right-color: $popover-arrow-color;
+      left: var(--#{variables.$prefix}popover-border-width);
+      border-right-color: var(--#{variables.$prefix}popover-bg);
     }
   }
 }
 
-.bs-popover-bottom {
-  margin-top: $popover-arrow-height;
+/* rtl:end:ignore */
 
-  > .arrow {
-    top: subtract(-$popover-arrow-height, $popover-border-width);
+.bs-popover-bottom {
+  > .popover-arrow {
+    top: calc(-1 * (var(--#{variables.$prefix}popover-arrow-height)) - var(--#{variables.$prefix}popover-border-width)); // stylelint-disable-line function-disallowed-list
+
+    &::before,
+    &::after {
+      border-width: 0 calc(var(--#{variables.$prefix}popover-arrow-width) * .5) var(--#{variables.$prefix}popover-arrow-height); // stylelint-disable-line function-disallowed-list
+    }
 
     &::before {
       top: 0;
-      border-width: 0 ($popover-arrow-width / 2) $popover-arrow-height ($popover-arrow-width / 2);
-      border-bottom-color: $popover-arrow-outer-color;
+      border-bottom-color: var(--#{variables.$prefix}popover-arrow-border);
     }
 
     &::after {
-      top: $popover-border-width;
-      border-width: 0 ($popover-arrow-width / 2) $popover-arrow-height ($popover-arrow-width / 2);
-      border-bottom-color: $popover-arrow-color;
+      top: var(--#{variables.$prefix}popover-border-width);
+      border-bottom-color: var(--#{variables.$prefix}popover-bg);
     }
   }
 
@@ -103,61 +133,63 @@
     top: 0;
     left: 50%;
     display: block;
-    width: $popover-arrow-width;
-    margin-left: -$popover-arrow-width / 2;
+    width: var(--#{variables.$prefix}popover-arrow-width);
+    margin-left: calc(-.5 * var(--#{variables.$prefix}popover-arrow-width)); // stylelint-disable-line function-disallowed-list
     content: "";
-    border-bottom: $popover-border-width solid $popover-header-bg;
+    border-bottom: var(--#{variables.$prefix}popover-border-width) solid var(--#{variables.$prefix}popover-header-bg);
   }
 }
 
-.bs-popover-left {
-  margin-right: $popover-arrow-height;
+/* rtl:begin:ignore */
+.bs-popover-start {
+  > .popover-arrow {
+    right: calc(-1 * (var(--#{variables.$prefix}popover-arrow-height)) - var(--#{variables.$prefix}popover-border-width)); // stylelint-disable-line function-disallowed-list
+    width: var(--#{variables.$prefix}popover-arrow-height);
+    height: var(--#{variables.$prefix}popover-arrow-width);
 
-  > .arrow {
-    right: subtract(-$popover-arrow-height, $popover-border-width);
-    width: $popover-arrow-height;
-    height: $popover-arrow-width;
-    margin: $popover-border-radius 0; // make sure the arrow does not touch the popover's rounded corners
+    &::before,
+    &::after {
+      border-width: calc(var(--#{variables.$prefix}popover-arrow-width) * .5) 0 calc(var(--#{variables.$prefix}popover-arrow-width) * .5) var(--#{variables.$prefix}popover-arrow-height); // stylelint-disable-line function-disallowed-list
+    }
 
     &::before {
       right: 0;
-      border-width: ($popover-arrow-width / 2) 0 ($popover-arrow-width / 2) $popover-arrow-height;
-      border-left-color: $popover-arrow-outer-color;
+      border-left-color: var(--#{variables.$prefix}popover-arrow-border);
     }
 
     &::after {
-      right: $popover-border-width;
-      border-width: ($popover-arrow-width / 2) 0 ($popover-arrow-width / 2) $popover-arrow-height;
-      border-left-color: $popover-arrow-color;
+      right: var(--#{variables.$prefix}popover-border-width);
+      border-left-color: var(--#{variables.$prefix}popover-bg);
     }
   }
 }
 
+/* rtl:end:ignore */
+
 .bs-popover-auto {
-  &[x-placement^="top"] {
+  &[data-popper-placement^="top"] {
     @extend .bs-popover-top;
   }
-  &[x-placement^="right"] {
-    @extend .bs-popover-right;
+  &[data-popper-placement^="right"] {
+    @extend .bs-popover-end;
   }
-  &[x-placement^="bottom"] {
+  &[data-popper-placement^="bottom"] {
     @extend .bs-popover-bottom;
   }
-  &[x-placement^="left"] {
-    @extend .bs-popover-left;
+  &[data-popper-placement^="left"] {
+    @extend .bs-popover-start;
   }
 }
 
-
 // Offset the popover to account for the popover arrow
 .popover-header {
-  padding: $popover-header-padding-y $popover-header-padding-x;
+  padding: var(--#{variables.$prefix}popover-header-padding-y) var(--#{variables.$prefix}popover-header-padding-x);
   margin-bottom: 0; // Reset the default from Reboot
-  @include font-size($font-size-base);
-  color: $popover-header-color;
-  background-color: $popover-header-bg;
-  border-bottom: $popover-border-width solid darken($popover-header-bg, 5%);
-  @include border-top-radius($popover-inner-border-radius);
+  @include rfs.font-size(var(--#{variables.$prefix}popover-header-font-size));
+  color: var(--#{variables.$prefix}popover-header-color);
+  background-color: var(--#{variables.$prefix}popover-header-bg);
+  border-bottom: var(--#{variables.$prefix}popover-border-width) solid var(--#{variables.$prefix}popover-border-color);
+  @include border-radius.border-top-radius(var(--#{variables.$prefix}popover-inner-border-radius));
 
   &:empty {
     display: none;
@@ -165,6 +197,6 @@
 }
 
 .popover-body {
-  padding: $popover-body-padding-y $popover-body-padding-x;
-  color: $popover-body-color;
+  padding: var(--#{variables.$prefix}popover-body-padding-y) var(--#{variables.$prefix}popover-body-padding-x);
+  color: var(--#{variables.$prefix}popover-body-color);
 }

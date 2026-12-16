@@ -1,60 +1,134 @@
-// stylelint-disable selector-no-qualifying-type
+@use "functions";
+@use "mixins/border-radius";
+@use "mixins/box-shadow";
+@use "mixins/buttons";
+@use "mixins/gradients";
+@use "mixins/transition";
+@use "variables";
+@use "vendor/rfs";
 
 //
 // Base styles
 //
 
 .btn {
+  // scss-docs-start btn-css-vars
+  --#{variables.$prefix}btn-padding-x: #{variables.$btn-padding-x};
+  --#{variables.$prefix}btn-padding-y: #{variables.$btn-padding-y};
+  --#{variables.$prefix}btn-font-family: #{variables.$btn-font-family};
+  @include rfs.rfs(variables.$btn-font-size, --#{variables.$prefix}btn-font-size);
+  --#{variables.$prefix}btn-font-weight: #{variables.$btn-font-weight};
+  --#{variables.$prefix}btn-line-height: #{variables.$btn-line-height};
+  --#{variables.$prefix}btn-color: #{variables.$btn-color};
+  --#{variables.$prefix}btn-bg: transparent;
+  --#{variables.$prefix}btn-border-width: #{variables.$btn-border-width};
+  --#{variables.$prefix}btn-border-color: transparent;
+  --#{variables.$prefix}btn-border-radius: #{variables.$btn-border-radius};
+  --#{variables.$prefix}btn-hover-border-color: transparent;
+  --#{variables.$prefix}btn-box-shadow: #{variables.$btn-box-shadow};
+  --#{variables.$prefix}btn-disabled-opacity: #{variables.$btn-disabled-opacity};
+  --#{variables.$prefix}btn-focus-box-shadow: 0 0 0 #{variables.$btn-focus-width} rgba(var(--#{variables.$prefix}btn-focus-shadow-rgb), .5);
+  // scss-docs-end btn-css-vars
+
   display: inline-block;
-  font-family: $btn-font-family;
-  font-weight: $btn-font-weight;
-  color: $body-color;
+  padding: var(--#{variables.$prefix}btn-padding-y) var(--#{variables.$prefix}btn-padding-x);
+  font-family: var(--#{variables.$prefix}btn-font-family);
+  @include rfs.font-size(var(--#{variables.$prefix}btn-font-size));
+  font-weight: var(--#{variables.$prefix}btn-font-weight);
+  line-height: var(--#{variables.$prefix}btn-line-height);
+  color: var(--#{variables.$prefix}btn-color);
   text-align: center;
-  text-decoration: if($link-decoration == none, null, none);
-  white-space: $btn-white-space;
+  text-decoration: if(not sass(variables.$link-decoration == none): none);
+  white-space: variables.$btn-white-space;
   vertical-align: middle;
+  cursor: if(sass(variables.$enable-button-pointers): pointer);
   user-select: none;
-  background-color: transparent;
-  border: $btn-border-width solid transparent;
-  @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-line-height, $btn-border-radius);
-  @include transition($btn-transition);
+  border: var(--#{variables.$prefix}btn-border-width) solid var(--#{variables.$prefix}btn-border-color);
+  @include border-radius.border-radius(var(--#{variables.$prefix}btn-border-radius));
+  @include gradients.gradient-bg(var(--#{variables.$prefix}btn-bg));
+  @include box-shadow.box-shadow(var(--#{variables.$prefix}btn-box-shadow));
+  @include transition.transition(variables.$btn-transition);
 
-  @include hover() {
-    color: $body-color;
-    text-decoration: none;
+  &:hover {
+    color: var(--#{variables.$prefix}btn-hover-color);
+    text-decoration: if(sass(variables.$link-hover-decoration == underline): none);
+    background-color: var(--#{variables.$prefix}btn-hover-bg);
+    border-color: var(--#{variables.$prefix}btn-hover-border-color);
   }
 
-  &:focus,
-  &.focus {
+  .btn-check + &:hover {
+    // override for the checkbox/radio buttons
+    color: var(--#{variables.$prefix}btn-color);
+    background-color: var(--#{variables.$prefix}btn-bg);
+    border-color: var(--#{variables.$prefix}btn-border-color);
+  }
+
+  &:focus-visible {
+    color: var(--#{variables.$prefix}btn-hover-color);
+    @include gradients.gradient-bg(var(--#{variables.$prefix}btn-hover-bg));
+    border-color: var(--#{variables.$prefix}btn-hover-border-color);
     outline: 0;
-    box-shadow: $btn-focus-box-shadow;
+    // Avoid using mixin so we can pass custom focus shadow properly
+    @if variables.$enable-shadows {
+      box-shadow: var(--#{variables.$prefix}btn-box-shadow), var(--#{variables.$prefix}btn-focus-box-shadow);
+    } @else {
+      box-shadow: var(--#{variables.$prefix}btn-focus-box-shadow);
+    }
   }
 
-  // Disabled comes first so active can properly restyle
-  &.disabled,
-  &:disabled {
-    opacity: $btn-disabled-opacity;
-    @include box-shadow(none);
+  .btn-check:focus-visible + & {
+    border-color: var(--#{variables.$prefix}btn-hover-border-color);
+    outline: 0;
+    // Avoid using mixin so we can pass custom focus shadow properly
+    @if variables.$enable-shadows {
+      box-shadow: var(--#{variables.$prefix}btn-box-shadow), var(--#{variables.$prefix}btn-focus-box-shadow);
+    } @else {
+      box-shadow: var(--#{variables.$prefix}btn-focus-box-shadow);
+    }
   }
 
-  &:not(:disabled):not(.disabled) {
-    cursor: if($enable-pointer-cursor-for-buttons, pointer, null);
+  .btn-check:checked + &,
+  :not(.btn-check) + &:active,
+  &:first-child:active,
+  &.active,
+  &.show {
+    color: var(--#{variables.$prefix}btn-active-color);
+    background-color: var(--#{variables.$prefix}btn-active-bg);
+    // Remove CSS gradients if they're enabled
+    background-image: if(sass(variables.$enable-gradients): none);
+    border-color: var(--#{variables.$prefix}btn-active-border-color);
+    @include box-shadow.box-shadow(var(--#{variables.$prefix}btn-active-shadow));
 
-    &:active,
-    &.active {
-      @include box-shadow($btn-active-box-shadow);
-
-      &:focus {
-        @include box-shadow($btn-focus-box-shadow, $btn-active-box-shadow);
+    &:focus-visible {
+      // Avoid using mixin so we can pass custom focus shadow properly
+      @if variables.$enable-shadows {
+        box-shadow: var(--#{variables.$prefix}btn-active-shadow), var(--#{variables.$prefix}btn-focus-box-shadow);
+      } @else {
+        box-shadow: var(--#{variables.$prefix}btn-focus-box-shadow);
       }
     }
   }
-}
 
-// Future-proof disabling of clicks on `<a>` elements
-a.btn.disabled,
-fieldset:disabled a.btn {
-  pointer-events: none;
+  .btn-check:checked:focus-visible + & {
+    // Avoid using mixin so we can pass custom focus shadow properly
+    @if variables.$enable-shadows {
+      box-shadow: var(--#{variables.$prefix}btn-active-shadow), var(--#{variables.$prefix}btn-focus-box-shadow);
+    } @else {
+      box-shadow: var(--#{variables.$prefix}btn-focus-box-shadow);
+    }
+  }
+
+  &:disabled,
+  &.disabled,
+  fieldset:disabled & {
+    color: var(--#{variables.$prefix}btn-disabled-color);
+    pointer-events: none;
+    background-color: var(--#{variables.$prefix}btn-disabled-bg);
+    background-image: if(sass(variables.$enable-gradients): none);
+    border-color: var(--#{variables.$prefix}btn-disabled-border-color);
+    opacity: var(--#{variables.$prefix}btn-disabled-opacity);
+    @include box-shadow.box-shadow(none);
+  }
 }
 
 
@@ -62,17 +136,39 @@ fieldset:disabled a.btn {
 // Alternate buttons
 //
 
-@each $color, $value in $theme-colors {
+// scss-docs-start btn-variant-loops
+@each $color, $value in variables.$theme-colors {
   .btn-#{$color} {
-    @include button-variant($value, $value);
+    @if $color == "light" {
+      @include buttons.button-variant(
+        $value,
+        $value,
+        $hover-background: functions.shade-color($value, variables.$btn-hover-bg-shade-amount),
+        $hover-border: functions.shade-color($value, variables.$btn-hover-border-shade-amount),
+        $active-background: functions.shade-color($value, variables.$btn-active-bg-shade-amount),
+        $active-border: functions.shade-color($value, variables.$btn-active-border-shade-amount)
+      );
+    } @else if $color == "dark" {
+      @include buttons.button-variant(
+        $value,
+        $value,
+        $hover-background: functions.tint-color($value, variables.$btn-hover-bg-tint-amount),
+        $hover-border: functions.tint-color($value, variables.$btn-hover-border-tint-amount),
+        $active-background: functions.tint-color($value, variables.$btn-active-bg-tint-amount),
+        $active-border: functions.tint-color($value, variables.$btn-active-border-tint-amount)
+      );
+    } @else {
+      @include buttons.button-variant($value, $value);
+    }
   }
 }
 
-@each $color, $value in $theme-colors {
+@each $color, $value in variables.$theme-colors {
   .btn-outline-#{$color} {
-    @include button-outline-variant($value);
+    @include buttons.button-outline-variant($value);
   }
 }
+// scss-docs-end btn-variant-loops
 
 
 //
@@ -81,24 +177,35 @@ fieldset:disabled a.btn {
 
 // Make a button look and behave like a link
 .btn-link {
-  font-weight: $font-weight-normal;
-  color: $link-color;
-  text-decoration: $link-decoration;
+  --#{variables.$prefix}btn-font-weight: #{variables.$font-weight-normal};
+  --#{variables.$prefix}btn-color: #{variables.$btn-link-color};
+  --#{variables.$prefix}btn-bg: transparent;
+  --#{variables.$prefix}btn-border-color: transparent;
+  --#{variables.$prefix}btn-hover-color: #{variables.$btn-link-hover-color};
+  --#{variables.$prefix}btn-hover-border-color: transparent;
+  --#{variables.$prefix}btn-active-color: #{variables.$btn-link-hover-color};
+  --#{variables.$prefix}btn-active-border-color: transparent;
+  --#{variables.$prefix}btn-disabled-color: #{variables.$btn-link-disabled-color};
+  --#{variables.$prefix}btn-disabled-border-color: transparent;
+  --#{variables.$prefix}btn-box-shadow: 0 0 0 #000; // Can't use `none` as keyword negates all values when used with multiple shadows
+  --#{variables.$prefix}btn-focus-shadow-rgb: #{variables.$btn-link-focus-shadow-rgb};
 
-  @include hover() {
-    color: $link-hover-color;
-    text-decoration: $link-hover-decoration;
+  text-decoration: variables.$link-decoration;
+  @if variables.$enable-gradients {
+    background-image: none;
   }
 
-  &:focus,
-  &.focus {
-    text-decoration: $link-hover-decoration;
+  &:hover,
+  &:focus-visible {
+    text-decoration: variables.$link-hover-decoration;
   }
 
-  &:disabled,
-  &.disabled {
-    color: $btn-link-disabled-color;
-    pointer-events: none;
+  &:focus-visible {
+    color: var(--#{variables.$prefix}btn-color);
+  }
+
+  &:hover {
+    color: var(--#{variables.$prefix}btn-hover-color);
   }
 
   // No need for an active state here
@@ -110,33 +217,9 @@ fieldset:disabled a.btn {
 //
 
 .btn-lg {
-  @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $btn-font-size-lg, $btn-line-height-lg, $btn-border-radius-lg);
+  @include buttons.button-size(variables.$btn-padding-y-lg, variables.$btn-padding-x-lg, variables.$btn-font-size-lg, variables.$btn-border-radius-lg);
 }
 
 .btn-sm {
-  @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $btn-font-size-sm, $btn-line-height-sm, $btn-border-radius-sm);
-}
-
-
-//
-// Block button
-//
-
-.btn-block {
-  display: block;
-  width: 100%;
-
-  // Vertically space out multiple block buttons
-  + .btn-block {
-    margin-top: $btn-block-spacing-y;
-  }
-}
-
-// Specificity overrides
-input[type="submit"],
-input[type="reset"],
-input[type="button"] {
-  &.btn-block {
-    width: 100%;
-  }
+  @include buttons.button-size(variables.$btn-padding-y-sm, variables.$btn-padding-x-sm, variables.$btn-font-size-sm, variables.$btn-border-radius-sm);
 }

@@ -3,45 +3,40 @@
 // Used in conjunction with global variables to enable certain theme features.
 
 // Vendor
-@import "vendor/rfs";
+@use "vendor/rfs";
 
 // Deprecate
-@import "mixins/deprecate";
+@use "mixins/deprecate";
+
+// Helpers
+@use "mixins/breakpoints";
+@use "mixins/color-mode";
+@use "mixins/color-scheme";
+@use "mixins/image";
+@use "mixins/resize";
+@use "mixins/visually-hidden";
+@use "mixins/reset-text";
+@use "mixins/text-truncate";
 
 // Utilities
-@import "mixins/breakpoints";
-@import "mixins/hover";
-@import "mixins/image";
-@import "mixins/badge";
-@import "mixins/resize";
-@import "mixins/screen-reader";
-@import "mixins/size";
-@import "mixins/reset-text";
-@import "mixins/text-emphasis";
-@import "mixins/text-hide";
-@import "mixins/text-truncate";
-@import "mixins/visibility";
+@use "mixins/utilities";
 
 // Components
-@import "mixins/alert";
-@import "mixins/buttons";
-@import "mixins/caret";
-@import "mixins/pagination";
-@import "mixins/lists";
-@import "mixins/list-group";
-@import "mixins/nav-divider";
-@import "mixins/forms";
-@import "mixins/table-row";
+@use "mixins/backdrop";
+@use "mixins/buttons";
+@use "mixins/caret";
+@use "mixins/pagination";
+@use "mixins/lists";
+@use "mixins/forms";
+@use "mixins/table-variants";
 
 // Skins
-@import "mixins/background-variant";
-@import "mixins/border-radius";
-@import "mixins/box-shadow";
-@import "mixins/gradients";
-@import "mixins/transition";
+@use "mixins/border-radius";
+@use "mixins/box-shadow";
+@use "mixins/gradients";
+@use "mixins/transition";
 
 // Layout
-@import "mixins/clearfix";
-@import "mixins/grid-framework";
-@import "mixins/grid";
-@import "mixins/float";
+@use "mixins/clearfix";
+@use "mixins/container";
+@use "mixins/grid";

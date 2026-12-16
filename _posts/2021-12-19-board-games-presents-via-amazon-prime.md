@@ -18,7 +18,7 @@ This is what I did last year, and it worked well.
 They're Amazon affiliate links. On the small chance I get any money out of it, I'll give it to the [IWGB Couriers and Logistics Union](https://iwgb.org.uk/en/page/clb/).
 
 <table class="table">
-  <thead class="thead-light">
+  <thead class="table-light">
     <tr>
       <th scope="col">Name</th>
       <th scope="col">№ of players</th>
