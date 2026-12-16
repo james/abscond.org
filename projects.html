@@ -16,11 +16,11 @@ wide: true
         <div class="card mt-2 mb-2">
           <img class="card-img-top" src="/img/projects/{{ project.image }}" alt="{{ project.title }}">
           <div class="card-body">
-            <h5 class="card-title">
+            <h2 class="card-title h5">
               {{ project.name }} <br>
               <small class="text-muted">{{ project.when }}</small>
-            </h5>
-            <p class="card-text">{{ project.description | markdownify }}</p>
+            </h2>
+            <div class="card-text">{{ project.description | markdownify }}</div>
           </div>
         </div>
       </div>

@@ -4,7 +4,8 @@
 
 $primary: #DE6FA1;
 
-// Preserve the site's existing grid, typography and link styles.
+// Darker pink for white text on solid backgrounds.
+$masthead-pink: #c64680;
 
 @use "vendor/bootstrap/scss/variables" with (
   $teal: #0085A1,
@@ -17,9 +18,10 @@ $primary: #DE6FA1;
   $headings-font-family: (Open Sans, arial, sans-serif),
   $hr-opacity: 1,
   $breadcrumb-padding-y: 0.75rem,
-  $breadcrumb-padding-x: 1rem,
+  $breadcrumb-padding-x: 0,
+  $breadcrumb-divider-color: rgba(white, 0.65),
   $breadcrumb-margin-bottom: 0,
-  $breadcrumb-bg: $primary,
+  $breadcrumb-bg: transparent,
   $breadcrumb-active-color: #ddd,
   $breadcrumb-border-radius: 0.25rem
 );
@@ -55,8 +57,9 @@ $primary: #DE6FA1;
 
 body {
   color: #424242;
-  font-family: Open Sans,arial,sans-serif;
-  font-size: 18px;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .container.thinner {
@@ -64,25 +67,36 @@ body {
 }
 
 p {
-  line-height: 1.8;
-  margin: 0 0 30px;
-  a {
-      text-decoration: underline;
-  }
+  margin: 0 0 1.3em;
+  text-wrap: pretty;
+}
+
+p a, .post-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.065em;
+  text-underline-offset: 0.18em;
 }
 
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
-  font-weight: bold;
-  margin-bottom: 20px;
-  text-transform: none;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5em;
+  text-wrap: balance;
+}
+
+h1, .h1 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.13;
 }
 
 h2, .h2 {
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 h3, .h3 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 a {
@@ -90,7 +104,7 @@ a {
 
   &:focus,
   &:hover {
-      color: variables.$primary;
+    color: $masthead-pink;
   }
 }
 
@@ -123,14 +137,13 @@ hr {
 
 blockquote {
   border-left: 1px dotted variables.$primary;
-  margin: 40px 0;
-  padding: 5px 30px;
+  margin: 1.75em 0;
+  padding-left: 1.25em;
   color: #424242;
   p {
     display: block;
     font-style: italic;
-    margin: 0;
-    width: 100%;
+    &:last-child { margin-bottom: 0; }
   }
 }
 
@@ -142,19 +155,23 @@ footer {
   color: white;
   margin: 0;
   text-align: center;
+
+  p { margin: 0; }
+
   a {
     color: white;
     text-decoration: none;
-    &:hover {
+    &:hover, &:focus {
       color: white;
+      text-decoration: underline;
     }
   }
 }
 
 header.masthead {
-  margin-bottom: 50px;
+  margin-bottom: clamp(2rem, 5vw, 3.125rem);
   background: no-repeat center center;
-  background-color: variables.$primary;
+  background-color: $masthead-pink;
   background-attachment: scroll;
   position: relative;
   background-size: cover;
@@ -169,12 +186,8 @@ header.masthead {
   .page-heading,
   .post-heading,
   .site-heading {
-    padding: 100px 0 50px;
+    padding: clamp(2.5rem, 7vw, 5rem) 0;
     color: white;
-
-    @media only screen and (min-width: 768px) {
-      padding: 100px 0;
-    }
   }
 
   .page-heading,
@@ -204,78 +217,71 @@ header.masthead {
 
   .post-heading {
     h1, .h1 {
-      font-size: 35px;
-    }
-
-    .meta,
-    .subheading {
-      line-height: 1.1;
-      display: block;
+      font-size: clamp(2rem, 1.25rem + 3vw, 3.4375rem);
+      margin-bottom: 0;
     }
 
     .subheading {
-      font-size: 24px;
-      font-weight: 600;
-      margin: 10px 0 30px;
-      font-family: variables.$headings-font-family;
+      font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+      font-weight: 400;
+      line-height: 1.4;
+      margin: 0.6em 0 0;
     }
 
     .meta {
-      font-size: 20px;
-      font-weight: 300;
-      font-style: italic;
-      font-family: variables.$font-family-base;
-
-      a {
-        color: variables.$white;
-      }
-    }
-
-    @media only screen and (min-width: 768px) {
-      h1, .h1 {
-        font-size: 55px;
-      }
-
-      .subheading {
-        font-size: 30px;
-      }
+      display: block;
+      margin-top: 1em;
+      font-size: 1rem;
+      line-height: 1.5;
     }
   }
 }
 
 .post-list {
-  dd, dt {
-    @media only screen and (min-width: 576px) {
-      margin-top: 0.5em;
-    }
-  }
+  align-items: baseline;
+
   dd {
-    text-align: right;
-    @media only screen and (max-width: 576px) {
-      text-align: left;
-      margin-top: 1em;
+    color: #60646b;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.2rem;
+
+    @media (min-width: 576px) {
+      text-align: right;
     }
   }
+
   dt {
-    margin-bottom: 1em;
+    margin-bottom: 1.5em;
+
     h2, .h2 {
-      margin-bottom: 0
+      font-size: clamp(1.25rem, 1rem + 0.75vw, 1.5rem);
+      margin-bottom: 0;
     }
+
     p {
-     font-weight: normal;
-     margin-bottom: 0
-    }  
+      color: #555;
+      line-height: 1.5;
+      font-weight: 400;
+      margin: 0.35em 0 0;
+    }
   }
 }
 
 .post-body {
-  ul > li + li {
+  > :is(h2, h3, h4):not(:first-child) {
+    margin-top: 1.6em;
+  }
+
+  > ul, > ol {
+    margin-bottom: 1.3em;
+    padding-left: 1.4em;
+  }
+
+  li + li {
     margin-top: 0.5em;
   }
 
-  a {
-    text-decoration: underline;
-  }
   img {
     display: block;
     margin: 10px 0;
@@ -306,11 +312,10 @@ header.masthead {
 
 .homepage {
   color: white;
-  font-size:1em;
-  padding-top: 50px;
+  padding-block: clamp(2rem, 6vw, 5rem);
 
-  @media only screen and (min-width: 768px) {
-    padding-top: 100px;
+  p:last-child {
+    margin-bottom: 0;
   }
 
   img.portrait {
@@ -319,23 +324,37 @@ header.masthead {
     border: 10px solid #fff;
     width: 100%;
     height: auto;
-    max-width: 300px;
+    max-width: clamp(11rem, 30vw, 300px);
     max-height: 300px;
-    margin: 0 auto 2em;
+    margin: 0 auto 1.5em;
     display:block;
     @media only screen and (min-width: 768px) {
-      margin-top:4em;
+      margin-top: 3em;
     }
   }
 }
 
 nav {
-  background-color: variables.$primary;
+  background-color: $masthead-pink;
   color: white;
+  font-size: 1rem;
+  font-weight: 600;
+
+  @media (max-width: 575.98px) {
+    .breadcrumb {
+      --bs-breadcrumb-divider: "";
+      --bs-breadcrumb-item-padding-x: 0;
+      gap: 0.25em 0.6em;
+      justify-content: space-between;
+      font-size: clamp(0.8125rem, 3.8vw, 1rem);
+    }
+  }
+
   a {
     color: white;
-    &:hover {
+    &:hover, &:focus {
       color: white;
+      text-decoration: underline;
     }
   }
 }
@@ -356,6 +375,16 @@ nav {
 }
 
 .projects {
+  .card-title small {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+
+  .card-text > :last-child {
+    margin-bottom: 0;
+  }
+
   img {
     width: 100%;
     height: 200px;
@@ -366,7 +395,11 @@ nav {
 .previous_next {
   display: flex;
   justify-content: space-between;
-  a {
-    display: inline-flex;
+  gap: 1.5em;
+  line-height: 1.5;
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    gap: 0.75em;
   }
 }
